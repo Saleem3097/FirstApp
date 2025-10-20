@@ -1,31 +1,48 @@
 import { useState } from "react";
-import { View, Text, Button } from "react-native";
-import { scale, verticalScale } from "react-native-size-matters";
+import {
+  View,
+  StyleSheet,
+  Text,
+  Button,
+  Modal,
+  ImageBackground,
+  TextInput,
+} from "react-native";
 
 export default function App() {
-  const [no, setNo] = useState(20);
-  const handleIncrease = () => {
-    setNo((prevNo) => prevNo + 1);
-  };
-  const handleDecrease = () => {
-    setNo((prevNo) => prevNo - 1);
-  };
+  const [text, setText] = useState("");
+  console.log("User Type :", text);
+
   return (
-    <View
-      style={{ backgroundColor: "white", flex: 1, justifyContent: "center" }}
-    >
-      <View
+    <View style={styles.container}>
+      <TextInput
         style={{
-          backgroundColor: "tomato",
-          width: scale(300),
-          height: verticalScale(600),
-          paddingTop: 50,
+          height: 40,
+          width: "80%",
+          borderRadius: 4,
+          borderWidth: 1,
+          borderColor: "grey",
         }}
-      >
-        <Button title="Increase" onPress={handleIncrease} />
-        <Text style={{ fontSize: 100 }}>{no}</Text>
-        <Button title="Decrease" onPress={handleDecrease} />
-      </View>
+        placeholder="Enter your name"
+        keyboardType="numeric"
+        secureTextEntry={true}
+        multiline={true}
+        editable={true}
+        // control the text
+        value={text}
+        onChangeText={setText}
+      ></TextInput>
+      <Text>my name is {text}</Text>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: "#fff",
+    flex: 1,
+    fontSize: 500,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+});
